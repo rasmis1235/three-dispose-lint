@@ -1,0 +1,62 @@
+{
+  "name": "three-dispose-lint",
+  "version": "0.1.0",
+  "description": "Catch Three.js GPU memory leaks statically: detect BufferGeometry, Material, Texture, TextureLoader, and WebGLRenderTarget allocations missing .dispose() cleanup. Zero runtime dependencies.",
+  "keywords": [
+    "threejs",
+    "three",
+    "webgl",
+    "memory-leak",
+    "dispose",
+    "react-three-fiber",
+    "r3f",
+    "linter",
+    "eslint-plugin",
+    "cli"
+  ],
+  "homepage": "https://github.com/rasmis1235/three-dispose-lint#readme",
+  "bugs": {
+    "url": "https://github.com/rasmis1235/three-dispose-lint/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rasmis1235/three-dispose-lint.git"
+  },
+  "license": "MIT",
+  "author": "Rasmi Ranjan Sahoo <158201819+rasmis1235@users.noreply.github.com>",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "bin": {
+    "three-dispose-lint": "./dist/esm/cli.js"
+  },
+  "files": [
+    "dist",
+    "action.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"for (const d of ['dist','dist-test']) require('fs').rmSync(d, {recursive: true, force: true})\"",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "build": "npm run clean && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/write-pkg-markers.mjs",
+    "test": "npm run build && tsc -p tsconfig.test.json && node scripts/run-tests.mjs",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
